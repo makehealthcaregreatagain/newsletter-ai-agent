@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>{{ subject_line }}</title>
+  <style>
+    /* Reset */
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+
+    /* Base */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* Wrapper */
+    .email-wrapper {
+      width: 100%;
+      background-color: #f4f4f5;
+      padding: 24px 0;
+    }
+
+    /* Container */
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Header band */
+    .header-band {
+      background-color: #0f172a;
+      padding: 20px 40px;
+      text-align: center;
+    }
+    .header-label {
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .header-date {
+      color: #64748b;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    /* Hero image */
+    .hero-image {
+      width: 100%;
+      display: block;
+      max-height: 280px;
+      object-fit: cover;
+    }
+
+    /* Hero text block */
+    .hero-block {
+      background-color: #0f172a;
+      padding: 36px 40px 32px;
+    }
+    .hero-headline {
+      color: #f8fafc;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.3px;
+    }
+    .hero-subhead {
+      color: #94a3b8;
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Intro */
+    .intro-block {
+      padding: 32px 40px 24px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .intro-text {
+      color: #334155;
+      font-size: 16px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Section */
+    .section-block {
+      padding: 28px 40px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .section-number {
+      color: #6366f1;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 0 8px 0;
+    }
+    .section-title {
+      color: #0f172a;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 14px 0;
+    }
+    .section-body {
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.75;
+      margin: 0 0 16px 0;
+    }
+    .key-takeaway {
+      background-color: #f1f5f9;
+      border-left: 3px solid #6366f1;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 0 0 14px 0;
+    }
+    .key-takeaway-label {
+      color: #6366f1;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .key-takeaway-text {
+      color: #1e293b;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .source-link {
+      color: #94a3b8;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .source-link:hover { color: #6366f1; }
+
+    /* Chart */
+    .chart-block {
+      padding: 24px 40px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .chart-title {
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 16px 0;
+    }
+    .chart-image {
+      max-width: 100%;
+      border-radius: 6px;
+    }
+
+    /* Closing */
+    .closing-block {
+      padding: 28px 40px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .closing-text {
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    /* CTA */
+    .cta-block {
+      padding: 32px 40px;
+      text-align: center;
+      background-color: #fafafa;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .cta-button {
+      display: inline-block;
+      background-color: #6366f1;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Footer */
+    .footer-block {
+      padding: 24px 40px;
+      text-align: center;
+      background-color: #0f172a;
+    }
+    .footer-text {
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .footer-text a {
+      color: #94a3b8;
+      text-decoration: underline;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background-color: #e2e8f0;
+    }
+
+    /* Mobile */
+    @media only screen and (max-width: 620px) {
+      .email-container { border-radius: 0 !important; }
+      .header-band,
+      .hero-block,
+      .intro-block,
+      .section-block,
+      .chart-block,
+      .closing-block,
+      .cta-block,
+      .footer-block { padding-left: 24px !important; padding-right: 24px !important; }
+      .hero-headline { font-size: 22px !important; }
+    }
+  </style>
+</head>
+<body>
+
+{# Hidden preheader — must be immediately after <body> #}
+<span style="display:none;font-size:1px;color:#f4f4f5;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">{{ preheader }}&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</span>
+
+<table class="email-wrapper" cellpadding="0" cellspacing="0" border="0" width="100%">
+  <tr>
+    <td align="center">
+      <table class="email-container" cellpadding="0" cellspacing="0" border="0" width="600">
+
+        {# ── HEADER BAND ── #}
+        <tr>
+          <td class="header-band">
+            <p class="header-label">Newsletter</p>
+            <p class="header-date">{{ issue_date }}</p>
+          </td>
+        </tr>
+
+        {# ── HERO IMAGE (conditional) ── #}
+        {% if hero_image_b64 %}
+        <tr>
+          <td>
+            <img src="data:image/png;base64,{{ hero_image_b64 }}" alt="{{ hero_headline }}" class="hero-image" width="600">
+          </td>
+        </tr>
+        {% endif %}
+
+        {# ── HERO TEXT ── #}
+        <tr>
+          <td class="hero-block">
+            <h1 class="hero-headline">{{ hero_headline }}</h1>
+            <p class="hero-subhead">{{ hero_subhead }}</p>
+          </td>
+        </tr>
+
+        {# ── INTRO ── #}
+        <tr>
+          <td class="intro-block">
+            <p class="intro-text">{{ intro_paragraph }}</p>
+          </td>
+        </tr>
+
+        {# ── SECTIONS ── #}
+        {% for section in sections %}
+        <tr>
+          <td class="section-block">
+            <p class="section-number">{{ "%02d"|format(loop.index) }}</p>
+            <h2 class="section-title">{{ section.section_title }}</h2>
+            <p class="section-body">{{ section.body }}</p>
+            <div class="key-takeaway">
+              <span class="key-takeaway-label">Key takeaway</span>
+              <p class="key-takeaway-text">{{ section.key_takeaway }}</p>
+            </div>
+            <a href="{{ section.source_url }}" class="source-link">Source: {{ section.source_name }}</a>
+          </td>
+        </tr>
+        {% endfor %}
+
+        {# ── CHART (conditional) ── #}
+        {% if chart_image_b64 %}
+        <tr>
+          <td class="chart-block">
+            <p class="chart-title">{{ data_point_title }}</p>
+            <img src="data:image/png;base64,{{ chart_image_b64 }}" alt="{{ data_point_title }}" class="chart-image" width="520">
+          </td>
+        </tr>
+        {% endif %}
+
+        {# ── CLOSING ── #}
+        <tr>
+          <td class="closing-block">
+            <p class="closing-text">{{ closing_paragraph }}</p>
+          </td>
+        </tr>
+
+        {# ── CTA ── #}
+        {% if cta_url %}
+        <tr>
+          <td class="cta-block">
+            <a href="{{ cta_url }}" class="cta-button">{{ cta_text }}</a>
+          </td>
+        </tr>
+        {% endif %}
+
+        {# ── FOOTER ── #}
+        <tr>
+          <td class="footer-block">
+            <p class="footer-text">
+              You're receiving this because you subscribed to our newsletter.<br>
+              <a href="#">Unsubscribe</a> &middot; <a href="#">View in browser</a>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
