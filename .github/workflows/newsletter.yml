@@ -1,0 +1,82 @@
+name: Generate & Publish Newsletter
+
+on:
+  # Run automatically every Monday at 9am US Pacific time (17:00 UTC)
+  schedule:
+    - cron: '0 17 * * 1'
+
+  # Also allow manual trigger from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Newsletter topic'
+        required: true
+        default: 'latest trends in AI agents and automation'
+      style:
+        description: 'Writing style'
+        required: false
+        default: 'conversational'
+        type: choice
+        options:
+          - conversational
+          - analytical
+          - executive
+
+env:
+  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+  SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+  NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
+  NETLIFY_SITE_NAME: ${{ secrets.NETLIFY_SITE_NAME }}
+  TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+  TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+  TWILIO_FROM_NUMBER: ${{ secrets.TWILIO_FROM_NUMBER }}
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install trafilatura jinja2 premailer python-dotenv anthropic openai matplotlib requests twilio lxml_html_clean
+
+      - name: Set topic
+        id: topic
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "topic=${{ github.event.inputs.topic }}" >> $GITHUB_OUTPUT
+            echo "style=${{ github.event.inputs.style }}" >> $GITHUB_OUTPUT
+          else
+            echo "topic=latest trends in AI agents and automation" >> $GITHUB_OUTPUT
+            echo "style=conversational" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Step 1 — Search
+        run: python3 tools/search_topic.py --topic "${{ steps.topic.outputs.topic }}"
+
+      - name: Step 2 — Scrape
+        run: python3 tools/scrape_articles.py --input .tmp/search_results.json
+
+      - name: Step 3 — Write
+        run: python3 tools/write_newsletter.py --topic "${{ steps.topic.outputs.topic }}" --input .tmp/scraped_articles.json --style "${{ steps.topic.outputs.style }}"
+
+      - name: Step 4 — Infographics
+        run: python3 tools/generate_infographic.py --input .tmp/newsletter_content.json
+
+      - name: Step 5 — Build HTML
+        run: python3 tools/build_html.py --input .tmp/newsletter_content.json
+
+      - name: Step 6 — Publish to Netlify
+        run: python3 tools/publish_newsletter.py
+
+      - name: Step 7 — Text subscribers
+        run: python3 tools/notify_subscribers.py
